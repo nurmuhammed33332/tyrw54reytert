@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Product Manager — Каталог товаров</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Product Manager — главная">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m16 4 11 6v12l-11 6-11-6V10L16 4Z M5 10l11 6 11-6 M16 16v12 M10.5 7l11 6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span>Product<span class="brand-light">Manager</span></span>
+      </a>
+      <button class="favorites-nav" id="favorites-nav" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.7c0 4.3-8.8 10-8.8 10s-8.8-5.7-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Избранное</span><span class="favorite-count" id="favorite-count">0</span>
+      </button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> PRODUCT MANAGER</div>
+      <h1 id="page-title">Каталог товаров<span class="title-dot">.</span></h1>
+      <p>Ищите товары, выбирайте категории и сохраняйте понравившееся.</p>
+    </section>
+    <section class="catalog" aria-label="Каталог товаров">
+      <div class="controls">
+        <label class="field search-field">
+          <span class="field-label">Поиск</span>
+          <span class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Название товара" autocomplete="off">
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-label">Категория</span>
+          <select id="category"><option value="">Все категории</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Сортировка</span>
+          <select id="sort">
+            <option value="default">По умолчанию</option>
+            <option value="asc">Цена по возрастанию</option>
+            <option value="desc">Цена по убыванию</option>
+          </select>
+        </label>
+      </div>
+      <div class="results-heading">
+        <h2 id="results-title">Все товары</h2>
+        <span id="results-count" class="results-count" aria-live="polite"></span>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+  </main>
+  <footer class="footer">Product Manager <span>·</span> Каталог товаров</footer>
+</body>
+</html>
